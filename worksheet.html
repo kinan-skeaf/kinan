@@ -3,1180 +3,1893 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ورقة عمل تفاعلية – الدروس الثلاثة الأولى</title>
-<link rel="icon" type="image/png" href="logo.png">
+<title>ورقة عمل تفاعلية - الخوارزميات وبنى التحكم وأنظمة العد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Tahoma", "Segoe UI", sans-serif;
-    background: #e8eef5;
-    padding: 15px;
-    color: #1f2d3d;
-    line-height: 1.7;
-    font-size: 13px;
-  }
-  .page {
-    max-width: 900px;
-    margin: 15px auto;
-    background: #fff;
-    padding: 25px 35px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-  }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
 
-  .header {
-    text-align: center;
-    border-bottom: 3px solid #1a4d8f;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-  }
-  .header .school {
-    color: #2c7be5;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 5px;
-  }
-  .header h1 {
-    color: #1a4d8f;
-    font-size: 22px;
-    margin-bottom: 8px;
-  }
-  .header .subtitle {
-    color: #667;
-    font-size: 13px;
-    margin-bottom: 10px;
-  }
-  .header .teachers {
-    background: #f0f6ff;
-    display: inline-block;
-    padding: 6px 18px;
-    border-radius: 15px;
-    font-size: 12px;
-    color: #1a4d8f;
-    font-weight: bold;
-  }
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
 
-  .student-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    background: #f0f6ff;
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin-bottom: 20px;
-    border-right: 5px solid #2c7be5;
-  }
-  .student-info .info-item {
-    font-size: 13px;
-    color: #1a4d8f;
-    font-weight: bold;
-  }
-  .student-info input {
-    border: none;
-    border-bottom: 2px dotted #1a4d8f;
-    background: transparent;
-    font-family: inherit;
-    font-size: 13px;
-    color: #1a4d8f;
-    font-weight: bold;
-    padding: 3px 5px;
-    width: 100%;
-    max-width: 200px;
-  }
-  .student-info input:focus {
-    outline: none;
-    border-bottom-color: #2e9e4a;
-    background: #fffbe6;
-  }
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
 
-  .section-title {
-    background: linear-gradient(135deg, #1a4d8f, #2c7be5);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    margin: 20px 0 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 10px rgba(26,77,143,0.2);
-  }
-  .section-title .marks {
-    background: rgba(255,255,255,0.25);
-    padding: 3px 12px;
-    border-radius: 15px;
-    font-size: 12px;
-  }
+.header {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
 
-  .question {
-    background: #f9fbff;
-    border-right: 5px solid #2c7be5;
-    border-radius: 10px;
-    padding: 15px 20px;
-    margin: 12px 0;
-  }
-  .question .q-title {
-    color: #1a4d8f;
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .question .q-marks {
-    background: #fff5cc;
-    color: #8a6d00;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 12px;
-  }
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: move 20s linear infinite;
+}
 
-  .question ol, .question ul {
-    padding-right: 22px;
-    margin: 8px 0;
-  }
-  .question li {
-    margin: 6px 0;
-    font-size: 13.5px;
-    line-height: 1.9;
-  }
+@keyframes move {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(30px,30px); }
+}
 
-  .fill-blank {
-    display: inline-block;
-    background: #fff;
-    border: 2px dashed #2c7be5;
-    border-radius: 6px;
-    padding: 3px 10px;
-    margin: 0 4px;
-    font-family: inherit;
-    font-size: 13px;
-    color: #1a4d8f;
-    font-weight: bold;
-    min-width: 110px;
-    text-align: center;
-    transition: all 0.3s;
-  }
-  .fill-blank:focus {
-    outline: none;
-    border-style: solid;
-    border-color: #1a4d8f;
-    background: #eaf2ff;
-    box-shadow: 0 0 0 3px rgba(26,77,143,0.15);
-  }
-  .fill-blank.correct {
-    background: #eaf7ea;
-    border-color: #2e9e4a;
-    border-style: solid;
-    color: #1a5f1a;
-  }
-  .fill-blank.wrong {
-    background: #fdecec;
-    border-color: #c9302c;
-    border-style: solid;
-    color: #8a1a1a;
-    text-decoration: line-through;
-  }
+.header h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
 
-  .tf-list { list-style: none; padding: 0; }
-  .tf-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px dashed #e0e7f0;
-    font-size: 13.5px;
-  }
-  .tf-list li:last-child { border-bottom: none; }
-  .tf-buttons { display: flex; gap: 6px; flex-shrink: 0; }
-  .tf-btn {
-    background: #fff;
-    border: 2px solid #c9d6e5;
-    border-radius: 8px;
-    padding: 6px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 15px;
-    color: #667;
-    transition: all 0.3s;
-    min-width: 42px;
-  }
-  .tf-btn:hover { border-color: #2c7be5; }
-  .tf-btn.active {
-    background: #2c7be5;
-    color: #fff;
-    border-color: #1a4d8f;
-  }
-  .tf-btn.active.wrong { background: #c9302c; border-color: #8a1a1a; }
-  .tf-btn.active.correct { background: #2e9e4a; border-color: #1a5f1a; }
+.header .subtitle {
+  font-size: 1.1em;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+}
 
-  .mcq-options {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .mcq-options li {
-    background: #fff;
-    border: 2px solid #d0d7e0;
-    border-radius: 8px;
-    padding: 8px 12px;
-    cursor: pointer;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.25s;
-  }
-  .mcq-options li:hover { border-color: #2c7be5; background: #eaf2ff; }
-  .mcq-options li.selected {
-    background: #2c7be5;
-    color: #fff;
-    border-color: #1a4d8f;
-    font-weight: bold;
-  }
-  .mcq-options li.correct {
-    background: #eaf7ea;
-    border-color: #2e9e4a;
-    color: #1a5f1a;
-  }
-  .mcq-options li.wrong {
-    background: #fdecec;
-    border-color: #c9302c;
-    color: #8a1a1a;
-  }
-  .mcq-options .letter {
-    background: #eaf2ff;
-    color: #1a4d8f;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 13px;
-    flex-shrink: 0;
-  }
-  .mcq-options li.selected .letter { background: rgba(255,255,255,0.3); color: #fff; }
-  .mcq-options li.correct .letter { background: #2e9e4a; color: #fff; }
-  .mcq-options li.wrong .letter { background: #c9302c; color: #fff; }
+.header .teachers {
+  margin-top: 15px;
+  font-size: 0.95em;
+  background: rgba(255,255,255,0.15);
+  padding: 10px 20px;
+  border-radius: 30px;
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
 
-  .code-box {
-    background: #f8fafc;
-    color: #1a4d8f;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-family: "Consolas", monospace;
-    font-size: 13px;
-    line-height: 1.8;
-    direction: rtl;
-    text-align: right;
-    margin: 10px 0;
-    border: 2px solid #c9d6e5;
-  }
+.student-info {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  border-bottom: 3px solid #667eea;
+}
 
-  .feedback {
-    margin-top: 10px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: bold;
-    display: none;
-  }
-  .feedback.correct {
-    background: #eaf7ea;
-    color: #1a5f1a;
-    border-right: 4px solid #2e9e4a;
-    display: block;
-  }
-  .feedback.wrong {
-    background: #fdecec;
-    color: #8a1a1a;
-    border-right: 4px solid #c9302c;
-    display: block;
-  }
-  .feedback .answers {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(0,0,0,0.15);
-  }
-  .feedback .answers strong {
-    color: #1a4d8f;
-    display: block;
-    margin-bottom: 5px;
-  }
-  .feedback .answers span {
-    display: inline-block;
-    background: #fff;
-    color: #1a5f1a;
-    padding: 3px 10px;
-    border-radius: 6px;
-    margin: 3px 3px 0 0;
-    font-size: 12px;
-    font-weight: bold;
-    border: 1.5px solid #2e9e4a;
-  }
+.student-info label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #1e3c72;
+  font-size: 0.9em;
+}
 
-  .table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-  .table th {
-    background: #1a4d8f;
-    color: #fff;
-    padding: 8px;
-    font-size: 13px;
-    border: 1px solid #1a4d8f;
-  }
-  .table td {
-    border: 1px solid #c9d6e5;
-    padding: 10px 8px;
-    font-size: 13px;
-    text-align: center;
-    height: 38px;
-  }
-  .table input {
-    border: none;
-    border-bottom: 1.5px dotted #1a4d8f;
-    background: transparent;
-    font-family: inherit;
-    font-size: 13px;
-    color: #1a4d8f;
-    font-weight: bold;
-    text-align: center;
-    width: 100%;
-  }
-  .table input:focus {
-    outline: none;
-    border-bottom-color: #2e9e4a;
-    background: #fffbe6;
-  }
-  .table input.correct { background: #eaf7ea; color: #1a5f1a; }
-  .table input.wrong { background: #fdecec; color: #8a1a1a; }
+.student-info input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1em;
+  transition: all 0.3s;
+  background: white;
+}
 
-  .controls {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 25px 0;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-block;
-    background: linear-gradient(135deg, #1a4d8f, #2c7be5);
-    color: #fff;
-    padding: 12px 28px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-    font-family: inherit;
-    transition: all 0.3s;
-    box-shadow: 0 4px 12px rgba(26,77,143,0.3);
-  }
-  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(26,77,143,0.5); }
-  .btn.green { background: linear-gradient(135deg, #2e9e4a, #5cb85c); }
-  .btn.red { background: linear-gradient(135deg, #c9302c, #d9534f); }
-  .btn.blue { background: linear-gradient(135deg, #2c7be5, #3b82f6); }
-  .btn.whatsapp {
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    box-shadow: 0 4px 12px rgba(37,211,102,0.4);
-  }
-  .btn.whatsapp:hover { box-shadow: 0 8px 20px rgba(37,211,102,0.6); }
+.student-info input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+}
 
-  #resultScreen {
-    display: none;
-    text-align: center;
-  }
-  .result-circle {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    margin: 20px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: bold;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    animation: pop 0.6s ease;
-  }
-  @keyframes pop {
-    0% { transform: scale(0); }
-    70% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-  }
-  .result-circle .score { font-size: 48px; line-height: 1; }
-  .result-circle .total { font-size: 18px; opacity: 0.9; }
-  .result-message { font-size: 22px; font-weight: bold; margin: 20px 0; }
+.progress-bar-container {
+  background: #f0f0f0;
+  padding: 15px 25px;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.95);
+}
 
-  .certificate {
-    background: linear-gradient(135deg, #fffbe6, #fff5cc);
-    border: 3px dashed #f0ad4e;
-    border-radius: 15px;
-    padding: 25px;
-    margin-top: 20px;
-  }
-  .certificate h2 { color: #8a6d00; margin-bottom: 15px; font-size: 22px; }
-  .certificate .name {
-    font-size: 28px;
-    color: #1a4d8f;
-    font-weight: bold;
-    margin: 15px 0;
-    border-bottom: 2px dotted #1a4d8f;
-    display: inline-block;
-    padding-bottom: 5px;
-  }
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #1e3c72;
+  font-size: 0.95em;
+}
 
-  .send-section {
-    background: linear-gradient(135deg, #eaf7ea, #d4f7d4);
-    border: 3px dashed #25D366;
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 25px;
-    text-align: center;
-  }
-  .send-section h3 {
-    color: #1a5f1a;
-    margin-bottom: 15px;
-    font-size: 18px;
-  }
-  .send-section p {
-    color: #667;
-    font-size: 13px;
-    margin-bottom: 15px;
-  }
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
 
-  .footer {
-    text-align: center;
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 2px dashed #c9d6e5;
-    color: #667;
-    font-size: 12px;
-  }
-  .footer .good-luck {
-    color: #2e9e4a;
-    font-size: 15px;
-    font-weight: bold;
-    margin: 8px 0;
-  }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  width: 0%;
+  transition: width 0.5s ease;
+  border-radius: 10px;
+  position: relative;
+}
 
-  @media (max-width: 600px) {
-    .page { padding: 18px; }
-    .header h1 { font-size: 17px; }
-    .student-info { grid-template-columns: 1fr; }
-    .mcq-options { grid-template-columns: 1fr; }
-    .section-title { font-size: 14px; padding: 8px 12px; }
-    .question { padding: 12px 15px; }
-    .result-circle { width: 140px; height: 140px; }
-    .result-circle .score { font-size: 38px; }
-  }
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.section {
+  padding: 30px;
+  border-bottom: 2px dashed #e0e0e0;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 1.6em;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.section-1 .section-title { background: linear-gradient(135deg, #ff6b6b, #ee5a6f); }
+.section-2 .section-title { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.section-3 .section-title { background: linear-gradient(135deg, #fa709a, #fee140); }
+.section-4 .section-title { background: linear-gradient(135deg, #30cfd0, #330867); }
+.section-5 .section-title { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+.section-title .icon {
+  font-size: 1.5em;
+  background: rgba(255,255,255,0.25);
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title .grade {
+  margin-right: auto;
+  background: rgba(255,255,255,0.3);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8em;
+}
+
+.question {
+  background: #f8f9ff;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-right: 5px solid #667eea;
+  transition: all 0.3s;
+}
+
+.section-5 .question { border-right-color: #f5576c; }
+
+.question:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 5px 20px rgba(102,126,234,0.15);
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px dotted #ddd;
+}
+
+.question-number {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1em;
+}
+
+.section-5 .question-number {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.question-grade {
+  background: #fff3cd;
+  color: #856404;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.question-text {
+  font-size: 1.05em;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  background: white;
+  border: 2px solid #e0e0e0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.option:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+  transform: translateX(-3px);
+}
+
+.option input[type="radio"],
+.option input[type="checkbox"] {
+  width: 20px; height: 20px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.option.selected {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: #667eea;
+}
+
+.option.correct {
+  background: linear-gradient(135deg, #11998e, #38ef7d) !important;
+  color: white !important;
+  border-color: #11998e !important;
+}
+
+.option.wrong {
+  background: linear-gradient(135deg, #eb3349, #f45c43) !important;
+  color: white !important;
+  border-color: #eb3349 !important;
+}
+
+.true-false {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 15px;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 2px solid #e0e0e0;
+}
+
+.true-false .tf-text {
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.tf-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.tf-btn {
+  width: 45px; height: 45px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 1.3em;
+  transition: all 0.3s;
+  font-weight: 900;
+}
+
+.tf-btn:hover { transform: scale(1.1); }
+.tf-btn.true-btn:hover { background: #d4edda; border-color: #28a745; }
+.tf-btn.false-btn:hover { background: #f8d7da; border-color: #dc3545; }
+.tf-btn.active.true-btn { background: #28a745; color: white; border-color: #28a745; }
+.tf-btn.active.false-btn { background: #dc3545; color: white; border-color: #dc3545; }
+
+.fill-blank {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  margin-bottom: 10px;
+  line-height: 2;
+}
+
+.fill-blank input {
+  border: none;
+  border-bottom: 2px dashed #667eea;
+  padding: 5px 10px;
+  font-size: 1em;
+  min-width: 120px;
+  text-align: center;
+  font-weight: 700;
+  color: #667eea;
+  background: transparent;
+  transition: all 0.3s;
+}
+
+.fill-blank input:focus {
+  outline: none;
+  border-bottom-style: solid;
+  background: #f0f4ff;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.comparison-table th {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 15px;
+  font-weight: 700;
+}
+
+.section-5 .comparison-table th {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.comparison-table td {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.comparison-table input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.algorithm-box {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 20px;
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  text-align: left;
+  line-height: 1.8;
+  overflow-x: auto;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.algorithm-box .keyword { color: #569cd6; font-weight: bold; }
+.algorithm-box .string { color: #ce9178; }
+.algorithm-box .number { color: #b5cea8; }
+.algorithm-box .comment { color: #6a9955; font-style: italic; }
+
+.powers-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  margin: 15px 0;
+}
+
+.powers-table th {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.powers-table td {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #1e3c72;
+}
+
+.powers-table tr:nth-child(even) {
+  background: #fff5f8;
+}
+
+.conversion-box {
+  background: linear-gradient(135deg, #fff5f8, #ffe0e9);
+  border: 2px solid #f5576c;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.conversion-box h4 {
+  color: #f5576c;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.binary-visual {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.bit-cell {
+  background: white;
+  border: 2px solid #f5576c;
+  border-radius: 8px;
+  padding: 10px 15px;
+  text-align: center;
+  min-width: 60px;
+  transition: all 0.3s;
+}
+
+.bit-cell .bit-value {
+  font-size: 1.5em;
+  font-weight: 900;
+  color: #f5576c;
+}
+
+.bit-cell .bit-power {
+  font-size: 0.8em;
+  color: #666;
+  margin-top: 5px;
+}
+
+.bit-cell .bit-result {
+  font-size: 0.9em;
+  color: #1e3c72;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.conversion-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #f5576c;
+  border-radius: 10px;
+  font-size: 1.2em;
+  font-weight: 700;
+  text-align: center;
+  color: #f5576c;
+  background: white;
+  margin-top: 10px;
+}
+
+.conversion-input:focus {
+  outline: none;
+  border-color: #f093fb;
+  box-shadow: 0 0 0 3px rgba(245,87,108,0.2);
+}
+
+.division-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.division-table th {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.division-table td {
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.division-table input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.buttons-container {
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Tajawal', sans-serif;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.btn-primary { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+.btn-secondary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+.btn-warning { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; }
+.btn-info { background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; }
+.btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); color: white; }
+
+.result-container {
+  display: none;
+  padding: 40px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.result-container.show { display: block; animation: fadeIn 0.6s; }
+
+.score-circle {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: white;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.score-circle::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+  z-index: -1;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.score-value {
+  font-size: 3.5em;
+  font-weight: 900;
+  color: #1e3c72;
+  line-height: 1;
+}
+
+.score-total {
+  font-size: 1.2em;
+  color: #666;
+  margin-top: 5px;
+}
+
+.score-message {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.certificate {
+  display: none;
+  background: white;
+  margin: 20px;
+  padding: 40px;
+  border: 10px double #d4af37;
+  border-radius: 15px;
+  text-align: center;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(212,175,55,0.1) 0%, transparent 50%);
+}
+
+.certificate.show { display: block; animation: fadeIn 0.6s; }
+
+.certificate::before,
+.certificate::after {
+  content: '🏆';
+  position: absolute;
+  font-size: 3em;
+  top: 20px;
+}
+
+.certificate::before { right: 20px; }
+.certificate::after { left: 20px; }
+
+.certificate h2 {
+  color: #d4af37;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.certificate .cert-text {
+  font-size: 1.2em;
+  line-height: 2;
+  color: #333;
+  margin: 20px 0;
+}
+
+.certificate .student-name {
+  font-size: 2em;
+  color: #1e3c72;
+  font-weight: 900;
+  border-bottom: 3px solid #d4af37;
+  display: inline-block;
+  padding: 5px 30px;
+  margin: 15px 0;
+}
+
+.certificate .cert-score {
+  font-size: 1.8em;
+  color: #11998e;
+  font-weight: 900;
+  margin: 20px 0;
+}
+
+.feedback {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: none;
+  animation: fadeIn 0.3s;
+}
+
+.feedback.correct {
+  background: #d4edda;
+  color: #155724;
+  border-right: 4px solid #28a745;
+  display: block;
+}
+
+.feedback.wrong {
+  background: #f8d7da;
+  color: #721c24;
+  border-right: 4px solid #dc3545;
+  display: block;
+}
+
+.timer {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.hint-box {
+  background: linear-gradient(135deg, #fff3cd, #ffe69c);
+  border-right: 4px solid #ffc107;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-size: 0.95em;
+  line-height: 1.8;
+}
+
+.hint-box strong {
+  color: #856404;
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 1.5em; }
+  .section { padding: 20px 15px; }
+  .true-false { grid-template-columns: 1fr; }
+  .buttons-container { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .score-circle { width: 150px; height: 150px; }
+  .score-value { font-size: 2.5em; }
+  .bit-cell { min-width: 50px; padding: 8px 10px; }
+  .bit-cell .bit-value { font-size: 1.2em; }
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .buttons-container, .timer, .progress-bar-container { display: none; }
+  .container { box-shadow: none; }
+}
 </style>
 </head>
 <body>
 
-<div class="page">
-
+<div class="container">
+  <!-- الترويسة -->
   <div class="header">
-    <div class="school">مادة الحاسوب – الصف السابع</div>
-    <h1>📝 ورقة عمل تفاعلية</h1>
-    <div class="subtitle">الدروس الثلاثة الأولى: الخوارزميات – حلقات التكرار – الجمل الشرطية</div>
+    <h1>📝 ورقة عمل تفاعلية شاملة</h1>
+    <div class="subtitle">الدروس الخمسة: الخوارزميات – حلقات التكرار – الجمل الشرطية – أنظمة العد – التحويل بين الأنظمة</div>
     <div class="teachers">
       👨‍🏫 المعلم: كنان سكيف &nbsp;|&nbsp; 👩‍🏫 المعلمة: أحلام الشيخ حسن
     </div>
   </div>
 
+  <!-- معلومات الطالب -->
   <div class="student-info">
-    <div class="info-item">اسم الطالب: <input type="text" id="studentName" placeholder="اكتب اسمك"></div>
-    <div class="info-item">الصف: <input type="text" id="studentClass" placeholder="الصف"></div>
-    <div class="info-item">التاريخ: <input type="text" id="studentDate" placeholder="التاريخ"></div>
-    <div class="info-item">العلامة: <span id="scoreLive" style="color:#c9302c;">___</span> / 40</div>
-  </div>
-
-  <!-- القسم الأول -->
-  <div class="section-title">
-    <span>📖 القسم الأول: الخوارزميات</span>
-    <span class="marks">12 درجة</span>
-  </div>
-
-  <div class="question" data-q="1">
-    <div class="q-title">
-      <span>السؤال 1: أكمل الفراغات بما يناسب</span>
-      <span class="q-marks">(4 درجات)</span>
+    <div>
+      <label>👤 اسم الطالب:</label>
+      <input type="text" id="studentName" placeholder="أدخل اسمك الكامل">
     </div>
-    <p>
-      الخوارزمية هي عدد
-      <input type="text" class="fill-blank" data-answer="منته" placeholder="...">
-      من الخطوات
-      <input type="text" class="fill-blank" data-answer="متسلسلة" placeholder="...">
-      لتحقيق هدف محدد في
-      <input type="text" class="fill-blank" data-answer="زمن" placeholder="...">
-      منته.
-    </p>
-    <div class="feedback"></div>
+    <div>
+      <label>🎓 الصف:</label>
+      <input type="text" id="studentClass" value="السابع" readonly>
+    </div>
+    <div>
+      <label>📅 التاريخ:</label>
+      <input type="date" id="examDate">
+    </div>
+    <div>
+      <label>⏱️ الوقت المتبقي:</label>
+      <div class="timer" id="timer">⏰ 60:00</div>
+    </div>
   </div>
 
-  <div class="question" data-q="2">
-    <div class="q-title">
-      <span>السؤال 2: ضع علامة (✓) أو (✗)</span>
-      <span class="q-marks">(4 درجات)</span>
+  <!-- شريط التقدم -->
+  <div class="progress-bar-container">
+    <div class="progress-info">
+      <span>📊 التقدم في الإجابة: <span id="progressText">0%</span></span>
+      <span>✅ الأسئلة المجابة: <span id="answeredCount">0</span> / <span id="totalQuestions">0</span></span>
     </div>
-    <ul class="tf-list">
-      <li>
-        <span>أ) الخوارزمية يمكن أن تكون بلا نهاية.</span>
-        <div class="tf-buttons" data-correct="false">
-          <button class="tf-btn" data-value="true">✓</button>
-          <button class="tf-btn" data-value="false">✗</button>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- القسم الأول: الخوارزميات -->
+  <div class="section section-1">
+    <div class="section-title">
+      <div class="icon">📖</div>
+      <span>القسم الأول: الخوارزميات</span>
+      <span class="grade">12 درجة</span>
+    </div>
+
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">1</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ أكمل الفراغات بما يناسب:</div>
+      <div class="fill-blank">
+        الخوارزمية هي عدد 
+        <input type="text" data-answer="منتهٍ" placeholder="......">
+        من الخطوات 
+        <input type="text" data-answer="المتسلسلة" placeholder="......">
+        لتحقيق هدف محدد في 
+        <input type="text" data-answer="زمن" placeholder="......">
+        منتهٍ.
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">2</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ ضع علامة (✓) أو (✗) على العبارات التالية:</div>
+      
+      <!-- العبارة أ: الخوارزمية يمكن أن تكون بلا نهاية -> خطأ -->
+      <div class="true-false">
+        <div class="tf-text">أ) الخوارزمية يمكن أن تكون بلا نهاية.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q2a" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q2a" data-val="false">✗</button>
         </div>
-      </li>
-      <li>
-        <span>ب) الخطوات العشوائية من خصائص الخوارزمية.</span>
-        <div class="tf-buttons" data-correct="false">
-          <button class="tf-btn" data-value="true">✓</button>
-          <button class="tf-btn" data-value="false">✗</button>
+      </div>
+
+      <!-- العبارة ب: الخطوات العشوائية من خصائص الخوارزمية -> خطأ -->
+      <div class="true-false">
+        <div class="tf-text">ب) الخطوات العشوائية من خصائص الخوارزمية.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q2b" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q2b" data-val="false">✗</button>
         </div>
-      </li>
-      <li>
-        <span>ج) المدخلات هي المعطيات التي نبدأ بها.</span>
-        <div class="tf-buttons" data-correct="true">
-          <button class="tf-btn" data-value="true">✓</button>
-          <button class="tf-btn" data-value="false">✗</button>
+      </div>
+
+      <!-- العبارة ج: المدخلات هي المعطيات التي نبدأ بها -> صح -->
+      <div class="true-false">
+        <div class="tf-text">ج) المدخلات هي المعطيات التي نبدأ بها.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q2c" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q2c" data-val="false">✗</button>
         </div>
-      </li>
-      <li>
-        <span>د) الخوارزمية يمكن كتابتها بالعربية.</span>
-        <div class="tf-buttons" data-correct="true">
-          <button class="tf-btn" data-value="true">✓</button>
-          <button class="tf-btn" data-value="false">✗</button>
+      </div>
+
+      <!-- العبارة د: الخوارزمية يمكن كتابتها بالعربية -> صح -->
+      <div class="true-false">
+        <div class="tf-text">د) الخوارزمية يمكن كتابتها بالعربية.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q2d" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q2d" data-val="false">✗</button>
         </div>
-      </li>
-    </ul>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-q="3">
-    <div class="q-title">
-      <span>السؤال 3: حلّل المسألة</span>
-      <span class="q-marks">(4 درجات)</span>
-    </div>
-    <p><strong>المسألة:</strong> حساب مساحة مستطيل.</p>
-    <ul>
-      <li>المدخلات: 
-        <input type="text" class="fill-blank" data-answer="الطول والعرض" placeholder="..." style="min-width:200px;">
-      </li>
-      <li>المعالجة: 
-        <input type="text" class="fill-blank" data-answer="الضرب" placeholder="..." style="min-width:200px;">
-      </li>
-      <li>المخرجات: 
-        <input type="text" class="fill-blank" data-answer="المساحة" placeholder="..." style="min-width:200px;">
-      </li>
-    </ul>
-    <div class="feedback"></div>
-  </div>
-
-  <!-- القسم الثاني -->
-  <div class="section-title">
-    <span>🔁 القسم الثاني: حلقات التكرار</span>
-    <span class="marks">14 درجة</span>
-  </div>
-
-  <div class="question" data-q="4">
-    <div class="q-title">
-      <span>السؤال 4: أكمل الفراغات</span>
-      <span class="q-marks">(4 درجات)</span>
-    </div>
-    <ol>
-      <li>
-        حلقة التكرار هي تنفيذ تعليمة أو عدة تعليمات
-        <input type="text" class="fill-blank" data-answer="عدد" placeholder="...">
-        محدد من المرات.
-      </li>
-      <li>
-        الفائدة من حلقات التكرار هي
-        <input type="text" class="fill-blank" data-answer="اختصار" placeholder="...">
-        خطوات العمل.
-      </li>
-      <li>
-        نوعا التكرار هما:
-        <input type="text" class="fill-blank" data-answer="محدد" placeholder="...">
-        و
-        <input type="text" class="fill-blank" data-answer="شرطي" placeholder="...">
-      </li>
-      <li>
-        التكرار المحدد عدد مراته
-        <input type="text" class="fill-blank" data-answer="معروف" placeholder="...">
-        ، أما التكرار الشرطي فعدد مراته
-        <input type="text" class="fill-blank" data-answer="غير معروف" placeholder="...">
-      </li>
-    </ol>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-q="5">
-    <div class="q-title">
-      <span>السؤال 5: اختر الإجابة الصحيحة</span>
-      <span class="q-marks">(5 درجات)</span>
+      </div>
+      <div class="feedback"></div>
     </div>
 
-    <p><strong>1. أيّ من الحلقات التالية عدد مرات تنفيذها معروف مسبقًا؟</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> طالما I &lt; 10</li>
-      <li data-value="1"><span class="letter">ب</span> كرر 5 مرات</li>
-      <li data-value="2"><span class="letter">ج</span> طالما X ≠ 0</li>
-      <li data-value="3"><span class="letter">د</span> كرر حتى تصل</li>
-    </ul>
-
-    <p style="margin-top:12px;"><strong>2. ما الفائدة الرئيسية من حلقات التكرار؟</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> تعقيد البرنامج</li>
-      <li data-value="1"><span class="letter">ب</span> اختصار خطوات العمل</li>
-      <li data-value="2"><span class="letter">ج</span> زيادة الأسطر</li>
-      <li data-value="3"><span class="letter">د</span> إبطاء التنفيذ</li>
-    </ul>
-
-    <p style="margin-top:12px;"><strong>3. متى تتوقف الحلقة في: طالما X ≠ 0: اطبع X؟</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> بعد 10 مرات</li>
-      <li data-value="1"><span class="letter">ب</span> عند إدخال الرقم صفر</li>
-      <li data-value="2"><span class="letter">ج</span> لا تتوقف أبدًا</li>
-      <li data-value="3"><span class="letter">د</span> عند إدخال 1</li>
-    </ul>
-    <div class="feedback"></div>
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">3</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ حلّل المسألة التالية: حساب مساحة مستطيل</div>
+      <div class="fill-blank">
+        <strong>المدخلات:</strong> <input type="text" data-answer="الطول والعرض" style="width:80%" placeholder="......"><br><br>
+        <strong>المعالجة:</strong> <input type="text" data-answer="المساحة = الطول × العرض" style="width:80%" placeholder="......"><br><br>
+        <strong>المخرجات:</strong> <input type="text" data-answer="قيمة المساحة" style="width:80%" placeholder="......">
+      </div>
+      <div class="feedback"></div>
+    </div>
   </div>
 
-  <div class="question" data-q="6">
-    <div class="q-title">
-      <span>السؤال 6: اشرح الخوارزمية</span>
-      <span class="q-marks">(5 درجات)</span>
-    </div>
-    <div class="code-box">
-      1. البداية<br>
-      2. I = 0<br>
-      3. طالما I &lt; 5<br>
-      4.&nbsp;&nbsp;&nbsp;اطبع "مرحبا"<br>
-      5.&nbsp;&nbsp;&nbsp;I = I + 1<br>
-      6. النهاية
+  <!-- القسم الثاني: حلقات التكرار -->
+  <div class="section section-2">
+    <div class="section-title">
+      <div class="icon">🔁</div>
+      <span>القسم الثاني: حلقات التكرار</span>
+      <span class="grade">14 درجة</span>
     </div>
 
-    <p><strong>أ) ما اسم العداد؟ وما قيمته الابتدائية؟</strong></p>
-    <input type="text" class="fill-blank" data-answer="I و 0" placeholder="..." style="min-width:250px;">
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">4</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ أكمل الفراغات:</div>
+      <div class="fill-blank">
+        حلقة التكرار هي تنفيذ تعليمة أو عدة تعليمات 
+        <input type="text" data-answer="عدد" placeholder="......">
+        محدد من المرات.<br><br>
+        الفائدة من حلقات التكرار هي 
+        <input type="text" data-answer="اختصار" placeholder="......">
+        خطوات العمل.<br><br>
+        نوعا التكرار هما: 
+        <input type="text" data-answer="المحدد" placeholder="......">
+        و 
+        <input type="text" data-answer="الشرطي" placeholder="......">
+        .<br><br>
+        التكرار المحدد عدد مراته 
+        <input type="text" data-answer="معروف" placeholder="......">
+        ، أما التكرار الشرطي فعدد مراته 
+        <input type="text" data-answer="غير معروف" placeholder="......">
+        .
+      </div>
+      <div class="feedback"></div>
+    </div>
 
-    <p style="margin-top:12px;"><strong>ب) كم مرة ستُطبع كلمة "مرحبا"؟</strong></p>
-    <input type="text" class="fill-blank" data-answer="5" placeholder="..." style="min-width:250px;">
-    <div class="feedback"></div>
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">5</div>
+        <div class="question-grade">5 درجات</div>
+      </div>
+      <div class="question-text">✨ اختر الإجابة الصحيحة:</div>
+      
+      <p style="margin:10px 0;font-weight:700">1. أيّ من الحلقات التالية عدد مرات تنفيذها معروف مسبقًا؟</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5a" value="a"> أ) طالما I < 10</label>
+        <label class="option"><input type="radio" name="q5a" value="b"> ب) كرر 5 مرات</label>
+        <label class="option"><input type="radio" name="q5a" value="c"> ج) طالما X ≠ 0</label>
+        <label class="option"><input type="radio" name="q5a" value="d"> د) كرر حتى تصل</label>
+      </div>
+
+      <p style="margin:15px 0 10px;font-weight:700">2. ما الفائدة الرئيسية من حلقات التكرار؟</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5b" value="a"> أ) تعقيد البرنامج</label>
+        <label class="option"><input type="radio" name="q5b" value="b"> ب) اختصار خطوات العمل</label>
+        <label class="option"><input type="radio" name="q5b" value="c"> ج) زيادة الأسطر</label>
+        <label class="option"><input type="radio" name="q5b" value="d"> د) إبطاء التنفيذ</label>
+      </div>
+
+      <p style="margin:15px 0 10px;font-weight:700">3. متى تتوقف الحلقة في: طالما X ≠ 0: اطبع X؟</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5c" value="a"> أ) بعد 10 مرات</label>
+        <label class="option"><input type="radio" name="q5c" value="b"> ب) عند إدخال الرقم صفر</label>
+        <label class="option"><input type="radio" name="q5c" value="c"> ج) لا تتوقف أبدًا</label>
+        <label class="option"><input type="radio" name="q5c" value="d"> د) عند إدخال 1</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">6</div>
+        <div class="question-grade">5 درجات</div>
+      </div>
+      <div class="question-text">✨ اقرأ الخوارزمية التالية ثم أجب:</div>
+      <div class="algorithm-box">
+<span class="number">1.</span> <span class="keyword">البداية</span><br>
+<span class="number">2.</span> I = <span class="number">0</span><br>
+<span class="number">3.</span> <span class="keyword">طالما</span> I &lt; <span class="number">5</span><br>
+<span class="number">4.</span> &nbsp;&nbsp;&nbsp;<span class="keyword">اطبع</span> <span class="string">"مرحبا"</span><br>
+<span class="number">5.</span> &nbsp;&nbsp;&nbsp;I = I + <span class="number">1</span><br>
+<span class="number">6.</span> <span class="keyword">النهاية</span>
+      </div>
+      <div class="fill-blank" style="margin-top:15px">
+        <strong>أ) ما اسم العداد؟</strong> <input type="text" data-answer="I" placeholder="......"><br><br>
+        <strong>ما قيمته الابتدائية؟</strong> <input type="text" data-answer="0" placeholder="......"><br><br>
+        <strong>ب) كم مرة ستُطبع كلمة "مرحبا"؟</strong> <input type="text" data-answer="5" placeholder="......"> مرات
+      </div>
+      <div class="feedback"></div>
+    </div>
   </div>
 
-  <!-- القسم الثالث -->
-  <div class="section-title">
-    <span>🔀 القسم الثالث: الجمل الشرطية</span>
-    <span class="marks">14 درجة</span>
-  </div>
-
-  <div class="question" data-q="7">
-    <div class="q-title">
-      <span>السؤال 7: أكمل الفراغات</span>
-      <span class="q-marks">(4 درجات)</span>
+  <!-- القسم الثالث: الجمل الشرطية -->
+  <div class="section section-3">
+    <div class="section-title">
+      <div class="icon">🔀</div>
+      <span>القسم الثالث: الجمل الشرطية</span>
+      <span class="grade">14 درجة</span>
     </div>
-    <ol>
-      <li>
-        الجمل الشرطية هي أدوات تستخدم لاتخاذ
-        <input type="text" class="fill-blank" data-answer="قرارات" placeholder="...">
-        وتنفيذ تعليمات اعتمادًا على
-        <input type="text" class="fill-blank" data-answer="شرط" placeholder="...">
-        معين.
-      </li>
-      <li>
-        الجملة الشرطية تبدأ بكلمة
-        <input type="text" class="fill-blank" data-answer="إذا" placeholder="...">
-      </li>
-      <li>
-        كلمة
-        <input type="text" class="fill-blank" data-answer="وإلا" placeholder="...">
+
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">7</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ أكمل الفراغات:</div>
+      <div class="fill-blank">
+        الجمل الشرطية هي أدوات تستخدم لاتخاذ 
+        <input type="text" data-answer="قرارات" placeholder="......">
+        وتنفيذ تعليمات اعتمادًا على 
+        <input type="text" data-answer="شرط" placeholder="......">
+        معين.<br><br>
+        الجملة الشرطية تبدأ بكلمة 
+        <input type="text" data-answer="إذا" placeholder="......">
+        ، وكلمة 
+        <input type="text" data-answer="وإلا" placeholder="......">
         تستخدم عندما لا يتحقق الشرط.
-      </li>
-    </ol>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-q="8">
-    <div class="q-title">
-      <span>السؤال 8: اختر الإجابة الصحيحة</span>
-      <span class="q-marks">(5 درجات)</span>
+      </div>
+      <div class="feedback"></div>
     </div>
 
-    <p><strong>1. الجملة الشرطية تبدأ بكلمة:</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> كرر</li>
-      <li data-value="1"><span class="letter">ب</span> إذا</li>
-      <li data-value="2"><span class="letter">ج</span> اطبع</li>
-      <li data-value="3"><span class="letter">د</span> أدخل</li>
-    </ul>
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">8</div>
+        <div class="question-grade">5 درجات</div>
+      </div>
+      <div class="question-text">✨ اختر الإجابة الصحيحة:</div>
+      
+      <p style="margin:10px 0;font-weight:700">1. الجملة الشرطية تبدأ بكلمة:</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8a" value="a"> أ) كرر</label>
+        <label class="option"><input type="radio" name="q8a" value="b"> ب) إذا</label>
+        <label class="option"><input type="radio" name="q8a" value="c"> ج) اطبع</label>
+        <label class="option"><input type="radio" name="q8a" value="d"> د) أدخل</label>
+      </div>
 
-    <p style="margin-top:12px;"><strong>2. كلمة (وإلا) تُستخدم:</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> عندما يتحقق الشرط</li>
-      <li data-value="1"><span class="letter">ب</span> عندما لا يتحقق الشرط</li>
-      <li data-value="2"><span class="letter">ج</span> لتكرار الأمر</li>
-      <li data-value="3"><span class="letter">د</span> لإنهاء البرنامج</li>
-    </ul>
+      <p style="margin:15px 0 10px;font-weight:700">2. كلمة (وإلا) تُستخدم:</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8b" value="a"> أ) عندما يتحقق الشرط</label>
+        <label class="option"><input type="radio" name="q8b" value="b"> ب) عندما لا يتحقق الشرط</label>
+        <label class="option"><input type="radio" name="q8b" value="c"> ج) لتكرار الأمر</label>
+        <label class="option"><input type="radio" name="q8b" value="d"> د) لإنهاء البرنامج</label>
+      </div>
 
-    <p style="margin-top:12px;"><strong>3. ما نوع الأداة في: إذا A &gt;= 60 اطبع (ناجح) وإلا اطبع (راسب)؟</strong></p>
-    <ul class="mcq-options" data-correct="1">
-      <li data-value="0"><span class="letter">أ</span> حلقة تكرار</li>
-      <li data-value="1"><span class="letter">ب</span> جملة شرطية</li>
-      <li data-value="2"><span class="letter">ج</span> عملية حسابية</li>
-      <li data-value="3"><span class="letter">د</span> لا شيء</li>
-    </ul>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-q="9">
-    <div class="q-title">
-      <span>السؤال 9: صحّح الخطأ</span>
-      <span class="q-marks">(5 درجات)</span>
-    </div>
-    <div class="code-box">
-      1. البداية<br>
-      2. أدخل علامة الطالب A<br>
-      3. إذا A &gt; 60<br>
-      4.&nbsp;&nbsp;&nbsp;اطبع "ناجح"<br>
-      5. وإلا<br>
-      6.&nbsp;&nbsp;&nbsp;اطبع "راسب"<br>
-      7. النهاية
-    </div>
-    <p><strong>ما الخطأ في الخوارزمية؟</strong></p>
-    <ul class="mcq-options" data-correct="2">
-      <li data-value="0"><span class="letter">أ</span> لا يوجد خطأ</li>
-      <li data-value="1"><span class="letter">ب</span> يجب أن تكون A &gt; 70</li>
-      <li data-value="2"><span class="letter">ج</span> يجب أن تكون A &gt;= 60</li>
-      <li data-value="3"><span class="letter">د</span> يجب أن تكون A &lt; 60</li>
-    </ul>
-    <div class="feedback"></div>
-  </div>
-
-  <!-- القسم الرابع -->
-  <div class="section-title" style="background: linear-gradient(135deg, #f0ad4e, #e67e22);">
-    <span>🎯 القسم الرابع: سؤال تحليلي إضافي</span>
-    <span class="marks">+4 درجات</span>
-  </div>
-
-  <div class="question" data-q="10" style="border-right-color: #f0ad4e;">
-    <div class="q-title">
-      <span>السؤال 10: قارن</span>
-      <span class="q-marks">(4 درجات)</span>
-    </div>
-    <table class="table">
-      <tr>
-        <th>المقارنة</th>
-        <th>حلقة التكرار</th>
-        <th>الجملة الشرطية</th>
-      </tr>
-      <tr>
-        <td><strong>الوظيفة</strong></td>
-        <td><input type="text" data-answer="تكرار" placeholder="..."></td>
-        <td><input type="text" data-answer="قرار" placeholder="..."></td>
-      </tr>
-      <tr>
-        <td><strong>مثال</strong></td>
-        <td><input type="text" data-answer="كرر 10 مرات" placeholder="..."></td>
-        <td><input type="text" data-answer="إذا A >= 60" placeholder="..."></td>
-      </tr>
-    </table>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="controls">
-    <button class="btn green" onclick="checkAll()">✅ تصحيح الإجابات</button>
-    <button class="btn blue" onclick="showAllAnswers()">💡 إظهار الإجابات</button>
-    <button class="btn red" onclick="location.reload()">🔄 إعادة</button>
-  </div>
-
-  <div id="resultScreen">
-    <h2 style="color: #1a4d8f; font-size: 26px;">🎉 انتهت ورقة العمل!</h2>
-    <div class="result-circle" id="resultCircle">
-      <div class="score" id="scoreDisplay">0</div>
-      <div class="total">من 40</div>
-    </div>
-    <div class="result-message" id="resultMessage"></div>
-
-    <div class="certificate">
-      <h2>🏆 شهادة إتمام ورقة العمل</h2>
-      <p>تشهد هذه الشهادة بأن الطالب/ة</p>
-      <div class="name" id="certName"></div>
-      <p>قد أكمل ورقة عمل <strong>الدروس الثلاثة الأولى</strong></p>
-      <p style="margin-top: 10px;">بنتيجة <span id="certScore"></span> من 40</p>
-      <p style="margin-top: 10px; color: #8a6d00;" id="certDate"></p>
+      <p style="margin:15px 0 10px;font-weight:700">3. ما نوع الأداة في: إذا A >= 60 اطبع (ناجح) وإلا اطبع (راسب)؟</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8c" value="a"> أ) حلقة تكرار</label>
+        <label class="option"><input type="radio" name="q8c" value="b"> ب) جملة شرطية</label>
+        <label class="option"><input type="radio" name="q8c" value="c"> ج) عملية حسابية</label>
+        <label class="option"><input type="radio" name="q8c" value="d"> د) لا شيء</label>
+      </div>
+      <div class="feedback"></div>
     </div>
 
-    <!-- قسم إرسال النتيجة -->
-    <div class="send-section">
-      <h3>📤 إرسال النتيجة للمعلم</h3>
-      <p>اضغط الزر أدناه لإرسال نتيجتك للمعلم عبر واتساب</p>
-      <a id="sendWhatsapp" class="btn whatsapp" href="#" target="_blank">
-        📱 إرسال النتيجة عبر واتساب
-      </a>
-    </div>
-
-    <div style="margin-top: 25px;">
-      <button class="btn" onclick="location.reload()">🔄 إعادة ورقة العمل</button>
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">9</div>
+        <div class="question-grade">5 درجات</div>
+      </div>
+      <div class="question-text">✨ صحّح الخطأ في الخوارزمية التالية (علامة النجاح 60):</div>
+      <div class="algorithm-box">
+<span class="number">1.</span> <span class="keyword">البداية</span><br>
+<span class="number">2.</span> <span class="keyword">أدخل</span> علامة الطالب A<br>
+<span class="number">3.</span> <span class="keyword">إذا</span> A &gt; <span class="number">60</span> <span class="comment">// الخطأ هنا</span><br>
+<span class="number">4.</span> &nbsp;&nbsp;&nbsp;<span class="keyword">اطبع</span> <span class="string">"ناجح"</span><br>
+<span class="number">5.</span> <span class="keyword">وإلا</span><br>
+<span class="number">6.</span> &nbsp;&nbsp;&nbsp;<span class="keyword">اطبع</span> <span class="string">"راسب"</span><br>
+<span class="number">7.</span> <span class="keyword">النهاية</span>
+      </div>
+      <div class="options" style="margin-top:15px">
+        <label class="option"><input type="radio" name="q9" value="a"> أ) لا يوجد خطأ</label>
+        <label class="option"><input type="radio" name="q9" value="b"> ب) يجب أن تكون A > 70</label>
+        <label class="option"><input type="radio" name="q9" value="c"> ج) يجب أن تكون A >= 60</label>
+        <label class="option"><input type="radio" name="q9" value="d"> د) يجب أن تكون A < 60</label>
+      </div>
+      <div class="feedback"></div>
     </div>
   </div>
 
-  <div class="footer">
-    <div class="good-luck">🌟 بالتوفيق يا بطل! 🌟</div>
-    <p>إعداد: المعلم كنان سكيف &amp; المعلمة أحلام الشيخ حسن</p>
-    <p>© 2025 – جميع الحقوق محفوظة</p>
+  <!-- القسم الرابع: سؤال تحليلي -->
+  <div class="section section-4">
+    <div class="section-title">
+      <div class="icon">🎯</div>
+      <span>القسم الرابع: سؤال تحليلي إضافي</span>
+      <span class="grade">+4 درجات</span>
+    </div>
+
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">10</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ قارن بين حلقة التكرار والجملة الشرطية:</div>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>حلقة التكرار</th>
+            <th>الجملة الشرطية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الوظيفة</strong></td>
+            <td><input type="text" data-answer="تنفيذ تعليمات عدة مرات" placeholder="......"></td>
+            <td><input type="text" data-answer="اتخاذ قرار بناء على شرط" placeholder="......"></td>
+          </tr>
+          <tr>
+            <td><strong>مثال</strong></td>
+            <td><input type="text" data-answer="طالما I < 5" placeholder="......"></td>
+            <td><input type="text" data-answer="إذا A >= 60" placeholder="......"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- القسم الخامس: أنظمة العد (الجديد) -->
+  <div class="section section-5">
+    <div class="section-title">
+      <div class="icon">🔢</div>
+      <span>القسم الخامس: أنظمة العد والتحويل</span>
+      <span class="grade">20 درجة</span>
+    </div>
+
+    <!-- السؤال 11: مفاهيم أساسية -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">11</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ أكمل الفراغات بالمفاهيم الأساسية:</div>
+      
+      <div class="hint-box">
+        💡 <strong>تذكير:</strong> الحاسوب لا يفهم لغة البشر، بل يتعامل مع البيانات كإشارات كهربائية لها حالتان: (1 = مرور تيار) و (0 = عدم مرور تيار).
+      </div>
+      
+      <div class="fill-blank">
+        الوحدة الأساسية للحاسوب هي 
+        <input type="text" data-answer="البت" placeholder="......">
+        (Bit) وقيمته إما 
+        <input type="text" data-answer="0" style="width:50px" placeholder="..">
+        أو 
+        <input type="text" data-answer="1" style="width:50px" placeholder="..">
+        .<br><br>
+        يتكون البايت (Byte) من 
+        <input type="text" data-answer="8" style="width:50px" placeholder="..">
+        بت.<br><br>
+        أساس نظام العد الثنائي هو 
+        <input type="text" data-answer="2" style="width:50px" placeholder="..">
+        ، ومكوناته الرقمين 
+        <input type="text" data-answer="0 و 1" placeholder="......">
+        .<br><br>
+        أساس نظام العد العشري هو 
+        <input type="text" data-answer="10" style="width:50px" placeholder="..">
+        ، ومكوناته الأرقام من 
+        <input type="text" data-answer="0 إلى 9" placeholder="......">
+        .
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 12: صح وخطأ -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">12</div>
+        <div class="question-grade">3 درجات</div>
+      </div>
+      <div class="question-text">✨ ضع علامة (✓) أو (✗) على العبارات التالية:</div>
+      
+      <!-- العبارة أ: 1 بايت = 8 بت -> صح -->
+      <div class="true-false">
+        <div class="tf-text">أ) 1 بايت = 8 بت.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q12a" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q12a" data-val="false">✗</button>
+        </div>
+      </div>
+
+      <!-- العبارة ب: الحاسوب يفهم لغة البشر مباشرة -> خطأ -->
+      <div class="true-false">
+        <div class="tf-text">ب) الحاسوب يفهم لغة البشر مباشرة دون تحويل.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q12b" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q12b" data-val="false">✗</button>
+        </div>
+      </div>
+
+      <!-- العبارة ج: عند التحويل من عشري إلى ثنائي نقرأ البواقي من الأسفل -> صح -->
+      <div class="true-false">
+        <div class="tf-text">ج) عند التحويل من عشري إلى ثنائي نقرأ البواقي من الأسفل إلى الأعلى.</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" data-q="q12c" data-val="true">✓</button>
+          <button class="tf-btn false-btn" data-q="q12c" data-val="false">✗</button>
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 13: جدول قوى العدد 2 -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">13</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ أكمل جدول قوى العدد 2 (احفظه جيداً!):</div>
+      
+      <div class="hint-box">
+        💡 <strong>قاعدة:</strong> كل قوة = القوة السابقة × 2
+      </div>
+      
+      <table class="powers-table">
+        <thead>
+          <tr>
+            <th>القوة</th>
+            <th>2⁰</th>
+            <th>2¹</th>
+            <th>2²</th>
+            <th>2³</th>
+            <th>2⁴</th>
+            <th>2⁵</th>
+            <th>2⁶</th>
+            <th>2⁷</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>القيمة</strong></td>
+            <td><input type="text" data-answer="1" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="2" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="4" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="8" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="16" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="32" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="64" style="width:50px" placeholder="?"></td>
+            <td><input type="text" data-answer="128" style="width:50px" placeholder="?"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 14: تحويل ثنائي إلى عشري -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">14</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ حوّل العدد الثنائي (1101)₂ إلى النظام العشري:</div>
+      
+      <div class="hint-box">
+        💡 <strong>القاعدة:</strong> نضرب كل خانة ثنائية في قوة العدد 2 المناسبة، ثم نجمع النواتج.
+      </div>
+      
+      <div class="conversion-box">
+        <h4>🔢 خطوات الحل:</h4>
+        <div class="binary-visual">
+          <div class="bit-cell">
+            <div class="bit-value">1</div>
+            <div class="bit-power">× 2³</div>
+            <div class="bit-result">= 8</div>
+          </div>
+          <div class="bit-cell">
+            <div class="bit-value">1</div>
+            <div class="bit-power">× 2²</div>
+            <div class="bit-result">= 4</div>
+          </div>
+          <div class="bit-cell">
+            <div class="bit-value">0</div>
+            <div class="bit-power">× 2¹</div>
+            <div class="bit-result">= 0</div>
+          </div>
+          <div class="bit-cell">
+            <div class="bit-value">1</div>
+            <div class="bit-power">× 2⁰</div>
+            <div class="bit-result">= 1</div>
+          </div>
+        </div>
+        
+        <div class="fill-blank" style="text-align:center">
+          <strong>المجموع:</strong> 8 + 4 + 0 + 1 = 
+          <input type="text" data-answer="13" placeholder="......" style="width:100px">
+          <br><br>
+          <strong>إذن:</strong> (1101)₂ = (
+          <input type="text" data-answer="13" placeholder="..." style="width:100px">
+          )₁₀
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 15: تحويل ثنائي إلى عشري (آخر) -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">15</div>
+        <div class="question-grade">2 درجة</div>
+      </div>
+      <div class="question-text">✨ حوّل العدد الثنائي (10001)₂ إلى النظام العشري:</div>
+      
+      <div class="fill-blank" style="text-align:center">
+        (10001)₂ = (
+        <input type="text" data-answer="17" placeholder="..." style="width:100px">
+        )₁₀
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 16: تحويل عشري إلى ثنائي -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">16</div>
+        <div class="question-grade">4 درجات</div>
+      </div>
+      <div class="question-text">✨ حوّل العدد العشري (13)₁₀ إلى النظام الثنائي:</div>
+      
+      <div class="hint-box">
+        💡 <strong>القاعدة:</strong> نقسم العدد على 2 بشكل متكرر، ثم نقرأ البواقي من <strong>الأسفل إلى الأعلى</strong>.
+      </div>
+      
+      <div class="conversion-box">
+        <h4>📊 جدول القسمة:</h4>
+        <table class="division-table">
+          <thead>
+            <tr>
+              <th>المقسوم</th>
+              <th>÷</th>
+              <th>المقسوم عليه</th>
+              <th>=</th>
+              <th>الناتج</th>
+              <th>والباقي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" data-answer="13" placeholder="?"></td>
+              <td>÷</td>
+              <td>2</td>
+              <td>=</td>
+              <td><input type="text" data-answer="6" placeholder="?"></td>
+              <td>والباقي <input type="text" data-answer="1" style="width:50px" placeholder="?"></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-answer="6" placeholder="?"></td>
+              <td>÷</td>
+              <td>2</td>
+              <td>=</td>
+              <td><input type="text" data-answer="3" placeholder="?"></td>
+              <td>والباقي <input type="text" data-answer="0" style="width:50px" placeholder="?"></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-answer="3" placeholder="?"></td>
+              <td>÷</td>
+              <td>2</td>
+              <td>=</td>
+              <td><input type="text" data-answer="1" placeholder="?"></td>
+              <td>والباقي <input type="text" data-answer="1" style="width:50px" placeholder="?"></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-answer="1" placeholder="?"></td>
+              <td>÷</td>
+              <td>2</td>
+              <td>=</td>
+              <td><input type="text" data-answer="0" placeholder="?"></td>
+              <td>والباقي <input type="text" data-answer="1" style="width:50px" placeholder="?"></td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="fill-blank" style="text-align:center; margin-top:15px">
+          <strong>قراءة البواقي من الأسفل للأعلى:</strong><br>
+          (13)₁₀ = (
+          <input type="text" data-answer="1101" placeholder="...." style="width:120px">
+          )₂
+        </div>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 17: تحويل عشري إلى ثنائي (آخر) -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">17</div>
+        <div class="question-grade">2 درجة</div>
+      </div>
+      <div class="question-text">✨ حوّل العدد العشري (25)₁₀ إلى النظام الثنائي:</div>
+      
+      <div class="fill-blank" style="text-align:center">
+        (25)₁₀ = (
+        <input type="text" data-answer="11001" placeholder="....." style="width:120px">
+        )₂
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- السؤال 18: اختيار من متعدد -->
+    <div class="question">
+      <div class="question-header">
+        <div class="question-number">18</div>
+        <div class="question-grade">3 درجات</div>
+      </div>
+      <div class="question-text">✨ اختر الإجابة الصحيحة:</div>
+      
+      <p style="margin:10px 0;font-weight:700">1. العدد الثنائي (11110)₂ يساوي في النظام العشري:</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18a" value="a"> أ) 30</label>
+        <label class="option"><input type="radio" name="q18a" value="b"> ب) 62</label>
+        <label class="option"><input type="radio" name="q18a" value="c"> ج) 16</label>
+        <label class="option"><input type="radio" name="q18a" value="d"> د) 32</label>
+      </div>
+
+      <p style="margin:15px 0 10px;font-weight:700">2. العدد العشري (128)₁₀ يساوي في النظام الثنائي:</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18b" value="a"> أ) (10000000)₂</label>
+        <label class="option"><input type="radio" name="q18b" value="b"> ب) (11111111)₂</label>
+        <label class="option"><input type="radio" name="q18b" value="c"> ج) (1000000)₂</label>
+        <label class="option"><input type="radio" name="q18b" value="d"> د) (1111111)₂</label>
+      </div>
+
+      <p style="margin:15px 0 10px;font-weight:700">3. عند التحويل من عشري إلى ثنائي نقرأ البواقي:</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18c" value="a"> أ) من الأعلى إلى الأسفل</label>
+        <label class="option"><input type="radio" name="q18c" value="b"> ب) من الأسفل إلى الأعلى</label>
+        <label class="option"><input type="radio" name="q18c" value="c"> ج) بشكل عشوائي</label>
+        <label class="option"><input type="radio" name="q18c" value="d"> د) من اليسار إلى اليمين فقط</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- الأزرار -->
+  <div class="buttons-container">
+    <button class="btn btn-primary" onclick="checkAnswers()">✅ تصحيح الإجابات</button>
+    <button class="btn btn-info" onclick="showAnswers()">💡 إظهار الإجابات</button>
+    <button class="btn btn-warning" onclick="resetAll()">🔄 إعادة المحاولة</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ طباعة</button>
+  </div>
+
+  <!-- النتيجة -->
+  <div class="result-container" id="resultContainer">
+    <h2>🎊 نتيجة الاختبار</h2>
+    <div class="score-circle">
+      <div class="score-value" id="scoreValue">0</div>
+      <div class="score-total">/ 64</div>
+    </div>
+    <div class="score-message" id="scoreMessage">أحسنت!</div>
+    <p id="scorePercentage" style="font-size:1.3em;margin:15px 0"></p>
+    <button class="btn btn-whatsapp" onclick="sendToWhatsApp()">📱 إرسال النتيجة عبر واتساب</button>
+    <button class="btn btn-secondary" onclick="showCertificate()" style="margin-top:10px">🏆 عرض الشهادة</button>
+  </div>
+
+  <!-- الشهادة -->
+  <div class="certificate" id="certificate">
+    <h2>🏆 شهادة إتمام</h2>
+    <div class="cert-text">
+      تشهد هذه الشهادة بأن الطالب/ة
+    </div>
+    <div class="student-name" id="certName">اسم الطالب</div>
+    <div class="cert-text">
+      قد أكمل/ت ورقة العمل الشاملة للدروس الخمسة<br>
+      <strong>الخوارزميات – حلقات التكرار – الجمل الشرطية – أنظمة العد – التحويل بين الأنظمة</strong><br>
+      بنتيجة
+    </div>
+    <div class="cert-score" id="certScore">0 / 64</div>
+    <div class="cert-text" style="margin-top:30px">
+      📅 التاريخ: <span id="certDate"></span><br>
+      👨‍🏫 إعداد: المعلم كنان سكيف &amp; المعلمة أحلام الشيخ حسن<br>
+      © 2026 – جميع الحقوق محفوظة
+    </div>
+    <button class="btn btn-secondary" onclick="window.print()" style="margin-top:20px">🖨️ طباعة الشهادة</button>
   </div>
 
 </div>
 
 <script>
-/* ========== إعدادات المعلم ========== */
-const TEACHER_WHATSAPP = '963988397780'; // ← رقم المعلم
-
-/* ========== الإجابات الصحيحة ========== */
+// الإجابات الصحيحة
 const correctAnswers = {
-  1: ['منته', 'متسلسلة', 'زمن'],
-  2: ['✗ بلا نهاية', '✗ عشوائية', '✓ المدخلات', '✓ بالعربية'],
-  3: ['المدخلات: الطول والعرض', 'المعالجة: الضرب', 'المخرجات: المساحة'],
-  4: ['عدد', 'اختصار', 'محدد', 'شرطي', 'معروف', 'غير معروف'],
-  5: ['1- ب) كرر 5 مرات', '2- ب) اختصار خطوات العمل', '3- ب) عند إدخال الرقم صفر'],
-  6: ['أ) I و 0', 'ب) 5 مرات'],
-  7: ['قرارات', 'شرط', 'إذا', 'وإلا'],
-  8: ['1- ب) إذا', '2- ب) عندما لا يتحقق الشرط', '3- ب) جملة شرطية'],
-  9: ['ج) يجب أن تكون A >= 60'],
-  10: ['حلقة: تكرار', 'شرطية: قرار', 'مثال حلقة: كرر 10 مرات', 'مثال شرطية: إذا A >= 60']
+  'q5a': 'b', 'q5b': 'b', 'q5c': 'b',
+  'q8a': 'b', 'q8b': 'b', 'q8c': 'b',
+  'q9': 'c',
+  'q2a': false, 'q2b': false, 'q2c': true, 'q2d': true,
+  'q12a': true, 'q12b': false, 'q12c': true,
+  'q18a': 'a', 'q18b': 'a', 'q18c': 'b'
 };
 
-/* ========== التهيئة ========== */
-document.addEventListener('DOMContentLoaded', () => {
-  setupTfButtons();
-  setupMcqOptions();
+let totalQuestions = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('examDate').valueAsDate = new Date();
+  totalQuestions = document.querySelectorAll('.question').length;
+  document.getElementById('totalQuestions').textContent = totalQuestions;
+  
+  setupTrueFalseButtons();
+  setupOptions();
+  setupInputs();
+  startTimer(60 * 60);
+  setInterval(saveProgress, 30000);
+  loadProgress();
 });
 
-function setupTfButtons() {
-  document.querySelectorAll('.tf-buttons').forEach(group => {
-    const buttons = group.querySelectorAll('.tf-btn');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active', 'correct', 'wrong'));
-        btn.classList.add('active');
-      });
+function setupTrueFalseButtons() {
+  document.querySelectorAll('.tf-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const q = this.dataset.q;
+      document.querySelectorAll(`.tf-btn[data-q="${q}"]`).forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      updateProgress();
     });
   });
 }
 
-function setupMcqOptions() {
-  document.querySelectorAll('.mcq-options').forEach(group => {
-    const items = group.querySelectorAll('li');
-    items.forEach(item => {
-      item.addEventListener('click', () => {
-        items.forEach(i => i.classList.remove('selected', 'correct', 'wrong'));
-        item.classList.add('selected');
+function setupOptions() {
+  document.querySelectorAll('.option input').forEach(input => {
+    input.addEventListener('change', function() {
+      const name = this.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(i => {
+        i.closest('.option').classList.remove('selected');
       });
+      this.closest('.option').classList.add('selected');
+      updateProgress();
     });
   });
 }
 
-/* ========== التصحيح ========== */
-function checkAll() {
-  const studentName = document.getElementById('studentName').value.trim();
-  if (!studentName) {
-    alert('⚠️ الرجاء إدخال اسمك أولاً');
-    return;
-  }
+function setupInputs() {
+  document.querySelectorAll('input[data-answer]').forEach(input => {
+    input.addEventListener('input', updateProgress);
+  });
+}
 
-  let totalScore = 0;
+function updateProgress() {
+  let answered = 0;
+  
+  const radioGroups = new Set();
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r => radioGroups.add(r.name));
+  answered += radioGroups.size;
+  
+  document.querySelectorAll('input[data-answer]').forEach(input => {
+    if (input.value.trim() !== '') answered += 0.2;
+  });
+  
+  const tfGroups = new Set();
+  document.querySelectorAll('.tf-btn.active').forEach(b => tfGroups.add(b.dataset.q));
+  answered += tfGroups.size;
+  
+  const percentage = Math.min(100, Math.round((answered / totalQuestions) * 100));
+  document.getElementById('progressFill').style.width = percentage + '%';
+  document.getElementById('progressText').textContent = percentage + '%';
+  document.getElementById('answeredCount').textContent = Math.round(answered);
+}
 
-  // السؤال 1
-  const q1Answers = ['منته', 'متسلسلة', 'زمن'];
-  const q1Inputs = document.querySelectorAll('[data-q="1"] .fill-blank');
+function checkAnswers() {
+  let score = 0;
+  const totalScore = 64;
+  
+  // السؤال 1 (4 درجات)
+  const q1Inputs = document.querySelectorAll('.section-1 .question:nth-child(2) input[data-answer]');
   let q1Correct = 0;
-  q1Inputs.forEach((input, i) => {
-    if (input.value.trim() === q1Answers[i]) {
-      input.classList.add('correct');
-      q1Correct++;
-    } else {
-      input.classList.add('wrong');
-    }
+  q1Inputs.forEach(input => {
+    if (input.value.trim().includes(input.dataset.answer)) q1Correct++;
   });
-  totalScore += Math.round((q1Correct / 3) * 4);
-  showFeedback(1, q1Correct === 3, `أجبت بشكل صحيح على ${q1Correct} من 3`);
-
-  // السؤال 2
-  const q2Groups = document.querySelectorAll('[data-q="2"] .tf-buttons');
+  score += (q1Correct / q1Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-1 .question')[0], q1Correct === q1Inputs.length);
+  
+  // السؤال 2 (4 درجات)
   let q2Correct = 0;
-  q2Groups.forEach(group => {
-    const correct = group.dataset.correct === 'true';
-    const active = group.querySelector('.tf-btn.active');
-    if (!active) return;
-    const value = active.dataset.value === 'true';
-    if (value === correct) {
-      active.classList.add('correct');
-      q2Correct++;
-    } else {
-      active.classList.add('wrong');
+  ['q2a', 'q2b', 'q2c', 'q2d'].forEach(q => {
+    const activeBtn = document.querySelector(`.tf-btn.active[data-q="${q}"]`);
+    if (activeBtn) {
+      const val = activeBtn.dataset.val === 'true';
+      if (val === correctAnswers[q]) q2Correct++;
     }
   });
-  totalScore += q2Correct;
-  showFeedback(2, q2Correct === 4, `أجبت بشكل صحيح على ${q2Correct} من 4`);
-
-  // السؤال 3
-  const q3Answers = ['الطول والعرض', 'الضرب', 'المساحة'];
-  const q3Inputs = document.querySelectorAll('[data-q="3"] .fill-blank');
+  score += q2Correct;
+  showFeedback(document.querySelectorAll('.section-1 .question')[1], q2Correct === 4);
+  
+  // السؤال 3 (4 درجات)
+  const q3Inputs = document.querySelectorAll('.section-1 .question:nth-child(4) input[data-answer]');
   let q3Correct = 0;
-  q3Inputs.forEach((input, i) => {
-    const val = input.value.trim();
-    if (val === q3Answers[i] || 
-        (i === 0 && (val.includes('الطول') || val.includes('العرض'))) ||
-        (i === 1 && (val.includes('ضرب') || val.includes('الضرب'))) ||
-        (i === 2 && val.includes('مساحة'))) {
-      input.classList.add('correct');
-      q3Correct++;
-    } else {
-      input.classList.add('wrong');
-    }
+  q3Inputs.forEach(input => {
+    if (input.value.trim().length > 2) q3Correct++;
   });
-  totalScore += Math.round((q3Correct / 3) * 4);
-  showFeedback(3, q3Correct === 3, `أجبت بشكل صحيح على ${q3Correct} من 3`);
-
-  // السؤال 4
-  const q4Answers = ['عدد', 'اختصار', 'محدد', 'شرطي', 'معروف', 'غير معروف'];
-  const q4Inputs = document.querySelectorAll('[data-q="4"] .fill-blank');
+  score += (q3Correct / q3Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-1 .question')[2], q3Correct === q3Inputs.length);
+  
+  // السؤال 4 (4 درجات)
+  const q4Inputs = document.querySelectorAll('.section-2 .question:nth-child(2) input[data-answer]');
   let q4Correct = 0;
-  q4Inputs.forEach((input, i) => {
-    if (input.value.trim() === q4Answers[i]) {
-      input.classList.add('correct');
-      q4Correct++;
-    } else {
-      input.classList.add('wrong');
+  q4Inputs.forEach(input => {
+    if (input.value.trim().includes(input.dataset.answer)) q4Correct++;
+  });
+  score += (q4Correct / q4Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-2 .question')[0], q4Correct === q4Inputs.length);
+  
+  // تلوين الخيارات
+  ['q5a', 'q5b', 'q5c', 'q8a', 'q8b', 'q8c', 'q9', 'q18a', 'q18b', 'q18c'].forEach(q => {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected) {
+      const option = selected.closest('.option');
+      if (selected.value === correctAnswers[q]) {
+        option.classList.add('correct');
+      } else {
+        option.classList.add('wrong');
+        document.querySelectorAll(`input[name="${q}"]`).forEach(inp => {
+          if (inp.value === correctAnswers[q]) {
+            inp.closest('.option').classList.add('correct');
+          }
+        });
+      }
     }
   });
-  totalScore += Math.round((q4Correct / 6) * 4);
-  showFeedback(4, q4Correct === 6, `أجبت بشكل صحيح على ${q4Correct} من 6`);
-
-  // السؤال 5
-  const q5Groups = document.querySelectorAll('[data-q="5"] .mcq-options');
+  
+  // السؤال 5 (3 درجات)
   let q5Correct = 0;
-  q5Groups.forEach(group => {
-    const correct = parseInt(group.dataset.correct);
-    const selected = group.querySelector('li.selected');
-    if (!selected) return;
-    const val = parseInt(selected.dataset.value);
-    if (val === correct) {
-      selected.classList.add('correct');
-      q5Correct++;
-    } else {
-      selected.classList.add('wrong');
-      group.querySelectorAll('li')[correct].classList.add('correct');
-    }
+  ['q5a', 'q5b', 'q5c'].forEach(q => {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected && selected.value === correctAnswers[q]) q5Correct++;
   });
-  totalScore += Math.round((q5Correct / 3) * 5);
-  showFeedback(5, q5Correct === 3, `أجبت بشكل صحيح على ${q5Correct} من 3`);
-
-  // السؤال 6
-  const q6Inputs = document.querySelectorAll('[data-q="6"] .fill-blank');
+  score += q5Correct;
+  showFeedback(document.querySelectorAll('.section-2 .question')[1], q5Correct === 3);
+  
+  // السؤال 6 (5 درجات)
+  const q6Inputs = document.querySelectorAll('.section-2 .question:nth-child(4) input[data-answer]');
   let q6Correct = 0;
-  if (q6Inputs[0]) {
-    const val = q6Inputs[0].value.trim();
-    if (val === 'I و 0' || (val.includes('I') && val.includes('0'))) {
-      q6Inputs[0].classList.add('correct');
-      q6Correct++;
-    } else {
-      q6Inputs[0].classList.add('wrong');
-    }
-  }
-  if (q6Inputs[1]) {
-    if (q6Inputs[1].value.trim() === '5') {
-      q6Inputs[1].classList.add('correct');
-      q6Correct++;
-    } else {
-      q6Inputs[1].classList.add('wrong');
-    }
-  }
-  totalScore += Math.round((q6Correct / 2) * 5);
-  showFeedback(6, q6Correct === 2, `أجبت بشكل صحيح على ${q6Correct} من 2`);
-
-  // السؤال 7
-  const q7Answers = ['قرارات', 'شرط', 'إذا', 'وإلا'];
-  const q7Inputs = document.querySelectorAll('[data-q="7"] .fill-blank');
+  q6Inputs.forEach(input => {
+    if (input.value.trim() === input.dataset.answer) q6Correct++;
+  });
+  score += (q6Correct / q6Inputs.length) * 5;
+  showFeedback(document.querySelectorAll('.section-2 .question')[2], q6Correct === q6Inputs.length);
+  
+  // السؤال 7 (4 درجات)
+  const q7Inputs = document.querySelectorAll('.section-3 .question:nth-child(2) input[data-answer]');
   let q7Correct = 0;
-  q7Inputs.forEach((input, i) => {
-    const val = input.value.trim();
-    if (val === q7Answers[i] || 
-        (i === 0 && val.includes('قرار')) ||
-        (i === 1 && val.includes('شرط'))) {
-      input.classList.add('correct');
-      q7Correct++;
-    } else {
-      input.classList.add('wrong');
-    }
+  q7Inputs.forEach(input => {
+    if (input.value.trim().includes(input.dataset.answer)) q7Correct++;
   });
-  totalScore += Math.round((q7Correct / 4) * 4);
-  showFeedback(7, q7Correct === 4, `أجبت بشكل صحيح على ${q7Correct} من 4`);
-
-  // السؤال 8
-  const q8Groups = document.querySelectorAll('[data-q="8"] .mcq-options');
+  score += (q7Correct / q7Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-3 .question')[0], q7Correct === q7Inputs.length);
+  
+  // السؤال 8 (3 درجات)
   let q8Correct = 0;
-  q8Groups.forEach(group => {
-    const correct = parseInt(group.dataset.correct);
-    const selected = group.querySelector('li.selected');
-    if (!selected) return;
-    const val = parseInt(selected.dataset.value);
-    if (val === correct) {
-      selected.classList.add('correct');
-      q8Correct++;
-    } else {
-      selected.classList.add('wrong');
-      group.querySelectorAll('li')[correct].classList.add('correct');
-    }
+  ['q8a', 'q8b', 'q8c'].forEach(q => {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected && selected.value === correctAnswers[q]) q8Correct++;
   });
-  totalScore += Math.round((q8Correct / 3) * 5);
-  showFeedback(8, q8Correct === 3, `أجبت بشكل صحيح على ${q8Correct} من 3`);
-
-  // السؤال 9
-  const q9Groups = document.querySelectorAll('[data-q="9"] .mcq-options');
-  const q9Correct = parseInt(q9Groups[0].dataset.correct);
-  const q9Selected = q9Groups[0].querySelector('li.selected');
-  let q9IsCorrect = false;
-  if (q9Selected && parseInt(q9Selected.dataset.value) === q9Correct) {
-    q9Selected.classList.add('correct');
-    totalScore += 5;
-    q9IsCorrect = true;
-  } else {
-    if (q9Selected) q9Selected.classList.add('wrong');
-    q9Groups[0].querySelectorAll('li')[q9Correct].classList.add('correct');
-  }
-  showFeedback(9, q9IsCorrect, q9IsCorrect ? 'إجابة صحيحة!' : 'إجابة خاطئة');
-
-  // السؤال 10
-  const q10Answers = ['تكرار', 'قرار', 'كرر 10 مرات', 'إذا A >= 60'];
-  const q10Inputs = document.querySelectorAll('[data-q="10"] input');
+  score += q8Correct;
+  showFeedback(document.querySelectorAll('.section-3 .question')[1], q8Correct === 3);
+  
+  // السؤال 9 (2 درجات)
+  const q9Selected = document.querySelector('input[name="q9"]:checked');
+  if (q9Selected && q9Selected.value === correctAnswers.q9) score += 2;
+  showFeedback(document.querySelectorAll('.section-3 .question')[2], q9Selected && q9Selected.value === correctAnswers.q9);
+  
+  // السؤال 10 (4 درجات)
+  const q10Inputs = document.querySelectorAll('.section-4 .question input[data-answer]');
   let q10Correct = 0;
-  q10Inputs.forEach((input, i) => {
-    const val = input.value.trim();
-    if (val === q10Answers[i] || 
-        (i === 0 && val.includes('تكرار')) ||
-        (i === 1 && val.includes('قرار'))) {
-      input.classList.add('correct');
-      q10Correct++;
-    } else {
-      input.classList.add('wrong');
+  q10Inputs.forEach(input => {
+    if (input.value.trim().includes(input.dataset.answer)) q10Correct++;
+  });
+  score += (q10Correct / q10Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-4 .question')[0], q10Correct === q10Inputs.length);
+  
+  // السؤال 11 (4 درجات)
+  const q11Inputs = document.querySelectorAll('.section-5 .question:nth-child(2) input[data-answer]');
+  let q11Correct = 0;
+  q11Inputs.forEach(input => {
+    if (input.value.trim().includes(input.dataset.answer)) q11Correct++;
+  });
+  score += (q11Correct / q11Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-5 .question')[0], q11Correct === q11Inputs.length);
+  
+  // السؤال 12 (3 درجات)
+  let q12Correct = 0;
+  ['q12a', 'q12b', 'q12c'].forEach(q => {
+    const activeBtn = document.querySelector(`.tf-btn.active[data-q="${q}"]`);
+    if (activeBtn) {
+      const val = activeBtn.dataset.val === 'true';
+      if (val === correctAnswers[q]) q12Correct++;
     }
   });
-  totalScore += Math.round((q10Correct / 4) * 4);
-  showFeedback(10, q10Correct === 4, `أجبت بشكل صحيح على ${q10Correct} من 4`);
-
+  score += q12Correct;
+  showFeedback(document.querySelectorAll('.section-5 .question')[1], q12Correct === 3);
+  
+  // السؤال 13 (4 درجات)
+  const q13Inputs = document.querySelectorAll('.section-5 .question:nth-child(4) input[data-answer]');
+  let q13Correct = 0;
+  q13Inputs.forEach(input => {
+    if (input.value.trim() === input.dataset.answer) q13Correct++;
+  });
+  score += (q13Correct / q13Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-5 .question')[2], q13Correct === q13Inputs.length);
+  
+  // السؤال 14 (4 درجات)
+  const q14Inputs = document.querySelectorAll('.section-5 .question:nth-child(5) input[data-answer]');
+  let q14Correct = 0;
+  q14Inputs.forEach(input => {
+    if (input.value.trim() === input.dataset.answer) q14Correct++;
+  });
+  score += (q14Correct / q14Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-5 .question')[3], q14Correct === q14Inputs.length);
+  
+  // السؤال 15 (2 درجات)
+  const q15Input = document.querySelector('.section-5 .question:nth-child(6) input[data-answer]');
+  if (q15Input && q15Input.value.trim() === q15Input.dataset.answer) score += 2;
+  showFeedback(document.querySelectorAll('.section-5 .question')[4], q15Input && q15Input.value.trim() === q15Input.dataset.answer);
+  
+  // السؤال 16 (4 درجات)
+  const q16Inputs = document.querySelectorAll('.section-5 .question:nth-child(7) input[data-answer]');
+  let q16Correct = 0;
+  q16Inputs.forEach(input => {
+    if (input.value.trim() === input.dataset.answer) q16Correct++;
+  });
+  score += (q16Correct / q16Inputs.length) * 4;
+  showFeedback(document.querySelectorAll('.section-5 .question')[5], q16Correct === q16Inputs.length);
+  
+  // السؤال 17 (2 درجات)
+  const q17Input = document.querySelector('.section-5 .question:nth-child(8) input[data-answer]');
+  if (q17Input && q17Input.value.trim() === q17Input.dataset.answer) score += 2;
+  showFeedback(document.querySelectorAll('.section-5 .question')[6], q17Input && q17Input.value.trim() === q17Input.dataset.answer);
+  
+  // السؤال 18 (3 درجات)
+  let q18Correct = 0;
+  ['q18a', 'q18b', 'q18c'].forEach(q => {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected && selected.value === correctAnswers[q]) q18Correct++;
+  });
+  score += q18Correct;
+  showFeedback(document.querySelectorAll('.section-5 .question')[7], q18Correct === 3);
+  
   // عرض النتيجة
-  document.getElementById('scoreLive').textContent = totalScore;
-  setTimeout(() => showResult(totalScore, studentName), 1000);
+  score = Math.round(score);
+  document.getElementById('scoreValue').textContent = score;
+  const percentage = Math.round((score / totalScore) * 100);
+  document.getElementById('scorePercentage').textContent = `النسبة المئوية: ${percentage}%`;
+  
+  let message = '';
+  if (percentage >= 90) message = '🌟 ممتاز! أداء رائع جداً';
+  else if (percentage >= 75) message = '👏 جيد جداً! أحسنت';
+  else if (percentage >= 60) message = '✅ جيد! استمر';
+  else if (percentage >= 50) message = '💪 مقبول، يمكنك التحسن';
+  else message = '📚 تحتاج لمزيد من المراجعة';
+  
+  document.getElementById('scoreMessage').textContent = message;
+  document.getElementById('resultContainer').classList.add('show');
+  document.getElementById('resultContainer').scrollIntoView({behavior: 'smooth'});
 }
 
-/* إظهار التصحيح */
-function showFeedback(qNum, isCorrect, message) {
-  const fb = document.querySelector(`[data-q="${qNum}"] .feedback`);
-  if (!fb) return;
-  
-  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
-  
-  let html = (isCorrect ? '✅ ' : '❌ ') + message;
-  
-  const answers = correctAnswers[qNum];
-  if (answers && answers.length > 0) {
-    html += '<div class="answers">';
-    html += '<strong>📌 الإجابات الصحيحة:</strong>';
-    answers.forEach(ans => {
-      html += `<span>${ans}</span>`;
-    });
-    html += '</div>';
-  }
-  
-  fb.innerHTML = html;
-}
-
-/* إظهار كل الإجابات */
-function showAllAnswers() {
-  for (let qNum in correctAnswers) {
-    const fb = document.querySelector(`[data-q="${qNum}"] .feedback`);
-    if (!fb) continue;
-    
-    fb.className = 'feedback correct';
-    let html = '💡 <strong>الإجابات النموذجية:</strong>';
-    html += '<div class="answers">';
-    correctAnswers[qNum].forEach(ans => {
-      html += `<span>${ans}</span>`;
-    });
-    fb.innerHTML = html + '</div>';
-  }
-}
-
-/* عرض النتيجة */
-function showResult(score, name) {
-  document.getElementById('resultScreen').style.display = 'block';
-  document.getElementById('scoreDisplay').textContent = score;
-
-  const percent = (score / 40) * 100;
-  const circle = document.getElementById('resultCircle');
-  let color, message, evaluation;
-
-  if (percent >= 90) {
-    color = 'linear-gradient(135deg, #2e9e4a, #5cb85c)';
-    message = '🏆 ممتاز! أنت متمكن من الدروس!';
-    evaluation = 'ممتاز 🏆';
-  } else if (percent >= 75) {
-    color = 'linear-gradient(135deg, #2c7be5, #5cb85c)';
-    message = '👍 جيد جداً! واصل التقدم!';
-    evaluation = 'جيد جداً 👍';
-  } else if (percent >= 60) {
-    color = 'linear-gradient(135deg, #f0ad4e, #ffd93b)';
-    message = '📖 جيد، راجع بعض النقاط.';
-    evaluation = 'جيد 📖';
-  } else if (percent >= 50) {
-    color = 'linear-gradient(135deg, #e67e22, #f0ad4e)';
-    message = '⚠️ مقبول، راجع الدروس.';
-    evaluation = 'مقبول ⚠️';
+function showFeedback(question, isCorrect) {
+  const feedback = question.querySelector('.feedback');
+  if (isCorrect) {
+    feedback.className = 'feedback correct';
+    feedback.innerHTML = '✅ إجابة صحيحة! أحسنت';
   } else {
-    color = 'linear-gradient(135deg, #c9302c, #d9534f)';
-    message = '📚 راجع الدروس من جديد.';
-    evaluation = 'يحتاج تحسين 📚';
+    feedback.className = 'feedback wrong';
+    feedback.innerHTML = '❌ هناك بعض الأخطاء، راجع إجاباتك';
   }
+}
 
-  circle.style.background = color;
-  document.getElementById('resultMessage').textContent = message;
+function showAnswers() {
+  if (!confirm('هل تريد إظهار جميع الإجابات الصحيحة؟')) return;
+  
+  // إزالة أي تحديد سابق
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+  
+  ['q5a', 'q5b', 'q5c', 'q8a', 'q8b', 'q8c', 'q9', 'q18a', 'q18b', 'q18c'].forEach(q => {
+    document.querySelectorAll(`input[name="${q}"]`).forEach(inp => {
+      if (inp.value === correctAnswers[q]) {
+        inp.checked = true;
+        inp.closest('.option').classList.add('correct');
+      }
+    });
+  });
+  
+  Object.keys(correctAnswers).forEach(q => {
+    if (q.startsWith('q2') || q.startsWith('q12')) {
+      const correctVal = correctAnswers[q] ? 'true' : 'false';
+      const btn = document.querySelector(`.tf-btn[data-q="${q}"][data-val="${correctVal}"]`);
+      if (btn) btn.classList.add('active');
+    }
+  });
+  
+  document.querySelectorAll('input[data-answer]').forEach(input => {
+    if (!input.value.trim()) {
+      input.value = input.dataset.answer;
+      input.style.color = '#28a745';
+      input.style.fontWeight = '900';
+    }
+  });
+  
+  alert('💡 تم إظهار الإجابات الصحيحة باللون الأخضر');
+}
+
+function resetAll() {
+  if (!confirm('هل تريد إعادة المحاولة من البداية؟ سيتم مسح جميع إجاباتك.')) return;
+  
+  document.querySelectorAll('input[type="text"], input[type="date"]').forEach(i => {
+    if (i.id !== 'examDate') i.value = '';
+  });
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+  document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.feedback').forEach(f => {
+    f.className = 'feedback';
+    f.innerHTML = '';
+  });
+  document.getElementById('resultContainer').classList.remove('show');
+  document.getElementById('certificate').classList.remove('show');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressText').textContent = '0%';
+  document.getElementById('answeredCount').textContent = '0';
+  
+  localStorage.removeItem('worksheet_progress');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function sendToWhatsApp() {
+  const name = document.getElementById('studentName').value || 'طالب';
+  const score = document.getElementById('scoreValue').textContent;
+  const classVal = document.getElementById('studentClass').value;
+  const message = `🎓 *نتيجة ورقة العمل التفاعلية الشاملة*%0A%0A` +
+    `👤 *الاسم:* ${name}%0A` +
+    `🎓 *الصف:* ${classVal}%0A` +
+    `📊 *العلامة:* ${score} / 64%0A` +
+    `📅 *التاريخ:* ${new Date().toLocaleDateString('ar-EG')}%0A%0A` +
+    `📝 *المادة:* تكنولوجيا المعلومات والاتصالات%0A` +
+    `📚 *المواضيع:* الخوارزميات – حلقات التكرار – الجمل الشرطية – أنظمة العد%0A` +
+    `👨‍🏫 *المعلم:* كنان سكيف | أحلام الشيخ حسن`;
+  
+  window.open(`https://wa.me/?text=${message}`, '_blank');
+}
+
+function showCertificate() {
+  const name = document.getElementById('studentName').value || 'الطالب';
+  const score = document.getElementById('scoreValue').textContent;
   document.getElementById('certName').textContent = name;
-  document.getElementById('certScore').textContent = score;
-  document.getElementById('certDate').textContent = '📅 ' + new Date().toLocaleDateString('ar-SY');
+  document.getElementById('certScore').textContent = `${score} / 64`;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+  document.getElementById('certificate').classList.add('show');
+  document.getElementById('certificate').scrollIntoView({behavior: 'smooth'});
+}
 
-  // ========== إعداد رابط الواتساب ==========
-  const studentClass = document.getElementById('studentClass').value.trim() || 'غير محدد';
-  const studentDate = document.getElementById('studentDate').value.trim() || new Date().toLocaleDateString('ar-SY');
+function startTimer(duration) {
+  let timer = duration;
+  const timerEl = document.getElementById('timer');
   
-  const whatsappMessage = 
-    `📝 *نتيجة ورقة العمل*\n` +
-    `━━━━━━━━━━━━━━━\n` +
-    `👤 *الطالب:* ${name}\n` +
-    `📚 *الصف:* ${studentClass}\n` +
-    `📅 *التاريخ:* ${studentDate}\n` +
-    `━━━━━━━━━━━━━━━\n` +
-    `📊 *النتيجة:* ${score} / 40\n` +
-    `🎯 *النسبة:* ${Math.round(percent)}%\n` +
-    `✅ *التقييم:* ${evaluation}\n` +
-    `━━━━━━━━━━━━━━━\n` +
-    `📖 *الدرس:* الدروس الثلاثة الأولى\n` +
-    `🌟 منصة "نتعلم سوياً"`;
-  
-  const whatsappLink = `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
-  document.getElementById('sendWhatsapp').href = whatsappLink;
+  const interval = setInterval(() => {
+    const minutes = Math.floor(timer / 60);
+    const seconds = timer % 60;
+    timerEl.textContent = `⏰ ${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    
+    if (timer <= 60) timerEl.style.background = 'linear-gradient(135deg, #dc3545, #c82333)';
+    
+    if (--timer < 0) {
+      clearInterval(interval);
+      alert('⏰ انتهى الوقت!');
+      checkAnswers();
+    }
+  }, 1000);
+}
 
-  document.getElementById('resultScreen').scrollIntoView({ behavior: 'smooth' });
+function saveProgress() {
+  const data = {
+    name: document.getElementById('studentName').value,
+    date: document.getElementById('examDate').value
+  };
+  localStorage.setItem('worksheet_progress', JSON.stringify(data));
+}
+
+function loadProgress() {
+  const data = localStorage.getItem('worksheet_progress');
+  if (data) {
+    const parsed = JSON.parse(data);
+    if (parsed.name) document.getElementById('studentName').value = parsed.name;
+    if (parsed.date) document.getElementById('examDate').value = parsed.date;
+  }
 }
 </script>
 
